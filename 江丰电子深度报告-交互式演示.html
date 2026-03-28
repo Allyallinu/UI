@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江丰电子（300666）深度研究 — 靶材巨头拾级而上，半导体零部件打造第二增长极</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #3b82f6;
+            --brand-cyan: #22d3ee;
+            --dark-bg: #030712;
+            --card-bg: #111827;
+            --card-border: #1f2937;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', 'Inter', sans-serif; background: var(--dark-bg); color: #e5e7eb; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glass-card { background: rgba(17,24,39,0.85); backdrop-filter: blur(16px); border: 1px solid rgba(55,65,81,0.6); }
+        .accent-card { background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(34,211,238,0.06)); border: 1px solid rgba(59,130,246,0.25); }
+        .glow-blue { box-shadow: 0 0 30px rgba(59,130,246,0.15), 0 0 60px rgba(59,130,246,0.05); }
+        .section { display: none; opacity: 0; transform: translateY(12px); }
+        .section.active { display: block; animation: fadeSlide 0.4s ease-out forwards; }
+        @keyframes fadeSlide { to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 8px rgba(59,130,246,0.3); } 50% { box-shadow: 0 0 20px rgba(59,130,246,0.6); } }
+        .nav-item { position: relative; transition: all 0.3s; }
+        .nav-item.active { color: #60a5fa; }
+        .nav-item.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #3b82f6, #22d3ee); border-radius: 1px; }
+        .nav-item:hover { color: #93c5fd; }
+        .progress-bar { height: 6px; border-radius: 3px; background: #1f2937; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 3px; transition: width 1s ease-out; }
+        .metric-highlight { background: linear-gradient(135deg, #3b82f6, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .table-row:hover { background: rgba(59,130,246,0.06); }
+        .tag { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; }
+        .bg-mesh { background-image: radial-gradient(at 20% 80%, rgba(59,130,246,0.08) 0, transparent 50%), radial-gradient(at 80% 20%, rgba(34,211,238,0.05) 0, transparent 50%), radial-gradient(at 50% 50%, rgba(139,92,246,0.04) 0, transparent 70%); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+        .kpi-ring { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="bg-mesh min-h-screen">
+
+<!-- ===== HEADER ===== -->
+<header class="sticky top-0 z-50 border-b border-gray-800/60" style="background:rgba(3,7,18,0.92);backdrop-filter:blur(20px);">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-sm">JF</div>
+            <div>
+                <div class="text-xs text-gray-500 font-medium tracking-widest uppercase">深度研究报告</div>
+                <h1 class="text-lg font-bold text-white leading-tight">江丰电子<span class="text-gray-500 font-normal text-sm ml-2">300666.SZ</span></h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-gray-500">
+            <span class="mono">2026.03</span>
+            <span class="hidden md:inline">|</span>
+            <span class="hidden md:inline">电子组 · 王可轶</span>
+            <span class="tag bg-blue-500/15 text-blue-400 border border-blue-500/30">目标市值 900亿</span>
+            <span class="tag bg-green-500/15 text-green-400 border border-green-500/30">空间 150%↑</span>
+        </div>
+    </div>
+    <!-- NAV -->
+    <nav class="max-w-7xl mx-auto px-6 flex gap-1 overflow-x-auto pb-0 -mb-px" id="nav-bar">
+        <button onclick="showSection('p1')" class="nav-item active text-sm font-medium px-4 py-3 whitespace-nowrap" data-page="p1">投资要点</button>
+        <button onclick="showSection('p2')" class="nav-item text-sm font-medium px-4 py-3 whitespace-nowrap text-gray-500" data-page="p2">公司概况</button>
+        <button onclick="showSection('p3')" class="nav-item text-sm font-medium px-4 py-3 whitespace-nowrap text-gray-500" data-page="p3">靶材·行业</button>
+        <button onclick="showSection('p4')" class="nav-item text-sm font-medium px-4 py-3 whitespace-nowrap text-gray-500" data-page="p4">靶材·公司</button>
+        <button onclick="showSection('p5')" class="nav-item text-sm font-medium px-4 py-3 whitespace-nowrap text-gray-500" data-page="p5">零部件·行业</button>
+        <button onclick="showSection('p6')" class="nav-item text-sm font-medium px-4 py-3 whitespace-nowrap text-gray-500" data-page="p6">零部件·经营</button>
+        <button onclick="showSection('p7')" class="nav-item text-sm font-medium px-4 py-3 whitespace-nowrap text-gray-500" data-page="p7">盈利与估值</button>
+    </nav>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+<!-- ========== PAGE 1: 投资要点总览 ========== -->
+<div id="p1" class="section active">
+    <!-- Hero -->
+    <div class="relative rounded-3xl overflow-hidden mb-8 p-8 md:p-12" style="background:linear-gradient(135deg,#0c1929 0%,#111827 40%,#0f172a 100%);border:1px solid rgba(59,130,246,0.15);">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+        <div class="relative z-10">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="material-icons-round text-blue-400 text-sm">auto_awesome</span>
+                <span class="text-xs text-blue-400 font-bold tracking-widest uppercase">Investment Thesis</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-snug mb-4">靶材巨头拾级而上<br/><span class="text-blue-400">半导体零部件打造第二增长极</span></h2>
+            <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">现在的江丰，早已不是大家印象中单纯的"国产靶材龙头"——它的核心标签已经升级，是在 AI 驱动的新一轮半导体扩张周期下，同时受益于<strong class="text-white">靶材量价提升</strong>和<strong class="text-white">设备零部件国产替代</strong>的平台型公司。</p>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="glass-card rounded-2xl p-5 glow-blue">
+            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">目标市值</div>
+            <div class="text-3xl font-extrabold text-white">900<span class="text-base font-normal text-gray-500 ml-1">亿</span></div>
+            <div class="text-xs text-blue-400 mt-1 mono">赛道空间法</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border-l-2 border-green-500">
+            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">上行空间</div>
+            <div class="text-3xl font-extrabold text-green-400">150<span class="text-base font-normal text-gray-500 ml-1">%</span></div>
+            <div class="text-xs text-green-400/70 mt-1">对应当前市值</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">2026E 营收</div>
+            <div class="text-3xl font-extrabold text-white">62.06<span class="text-base font-normal text-gray-500 ml-1">亿</span></div>
+            <div class="text-xs text-cyan-400 mt-1 mono">YoY +34.4%</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">2026E 归母净利</div>
+            <div class="text-3xl font-extrabold text-white">7.60<span class="text-base font-normal text-gray-500 ml-1">亿</span></div>
+            <div class="text-xs text-cyan-400 mt-1 mono">YoY +57.3%</div>
+        </div>
+    </div>
+
+    <!-- Two Logic Lines -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="accent-card rounded-2xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="material-icons-round text-blue-400">diamond</span>
+                <h3 class="font-bold text-white">主线一：靶材 — 基本盘</h3>
+            </div>
+            <div class="text-sm text-gray-400 leading-relaxed mb-4">
+                核心逻辑：<strong class="text-blue-300">先进制程快速扩产 + 涨价</strong>，带动靶材业务量价齐升。决定公司未来2-3年内稳定增长，以及短期的业绩利润弹性。
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="tag bg-blue-500/10 text-blue-300 border border-blue-500/20">先进制程扩产18%</span>
+                <span class="tag bg-blue-500/10 text-blue-300 border border-blue-500/20">供需紧平衡</span>
+                <span class="tag bg-blue-500/10 text-blue-300 border border-blue-500/20">确定性涨价30-50%</span>
+                <span class="tag bg-blue-500/10 text-blue-300 border border-blue-500/20">新产能+45%</span>
+            </div>
+        </div>
+        <div class="rounded-2xl p-6" style="background:linear-gradient(135deg,rgba(34,211,238,0.08),rgba(16,185,129,0.05));border:1px solid rgba(34,211,238,0.2);">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="material-icons-round text-cyan-400">rocket_launch</span>
+                <h3 class="font-bold text-white">主线二：零部件 — 新增长极</h3>
+            </div>
+            <div class="text-sm text-gray-400 leading-relaxed mb-4">
+                核心逻辑：<strong class="text-cyan-300">新一轮国产替代、去日化</strong>，叠加江丰平台化策略，预计可以抢到更多份额。回答江丰为什么还能往更高市值中枢走，是长期增长的底气。
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="tag bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">非金属件国产化率&lt;10%</span>
+                <span class="tag bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">去日化主线</span>
+                <span class="tag bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">平台化唯一</span>
+                <span class="tag bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">2026首次盈利</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Earnings Summary -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-blue-400 text-lg">assessment</span>
+            盈利预测摘要（2025-2027E）
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-xs text-gray-500 uppercase tracking-wider border-b border-gray-800">
+                        <th class="text-left py-3 font-medium">指标</th>
+                        <th class="text-right py-3 font-medium">2023</th>
+                        <th class="text-right py-3 font-medium">2024</th>
+                        <th class="text-right py-3 font-medium text-blue-400">2025E</th>
+                        <th class="text-right py-3 font-medium text-blue-400">2026E</th>
+                        <th class="text-right py-3 font-medium text-blue-400">2027E</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-300">
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-3 font-medium text-white">营业收入（亿元）</td>
+                        <td class="py-3 text-right mono">26.02</td>
+                        <td class="py-3 text-right mono">36.05</td>
+                        <td class="py-3 text-right mono text-blue-300 font-bold">46.16</td>
+                        <td class="py-3 text-right mono text-blue-300 font-bold">62.06</td>
+                        <td class="py-3 text-right mono text-blue-300 font-bold">77.82</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-3 font-medium">YoY</td>
+                        <td class="py-3 text-right mono">11.95%</td>
+                        <td class="py-3 text-right mono">38.57%</td>
+                        <td class="py-3 text-right mono text-green-400">28.05%</td>
+                        <td class="py-3 text-right mono text-green-400">34.40%</td>
+                        <td class="py-3 text-right mono text-green-400">25.41%</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-3 font-medium text-white">归母净利润（亿元）</td>
+                        <td class="py-3 text-right mono">2.55</td>
+                        <td class="py-3 text-right mono">4.01</td>
+                        <td class="py-3 text-right mono text-blue-300 font-bold">4.83</td>
+                        <td class="py-3 text-right mono text-blue-300 font-bold">7.60</td>
+                        <td class="py-3 text-right mono text-blue-300 font-bold">10.29</td>
+                    </tr>
+                    <tr class="table-row">
+                        <td class="py-3 font-medium">毛利率</td>
+                        <td class="py-3 text-right mono">29.20%</td>
+                        <td class="py-3 text-right mono">28.17%</td>
+                        <td class="py-3 text-right mono">28.97%</td>
+                        <td class="py-3 text-right mono">29.60%</td>
+                        <td class="py-3 text-right mono">30.24%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========== PAGE 2: 公司概况 ========== -->
+<div id="p2" class="section">
+    <div class="flex items-center gap-2 mb-6">
+        <span class="material-icons-round text-blue-400">business</span>
+        <h2 class="text-xl font-bold text-white">公司概况：国产溅射靶材领军者，精密制造平台初具规模</h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-6">发展历程</h3>
+        <div class="relative">
+            <div class="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500 via-blue-500/50 to-transparent"></div>
+            <div class="space-y-6 pl-12">
+                <div class="relative">
+                    <div class="absolute -left-[2.15rem] top-1 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-blue-500/20"></div>
+                    <div class="text-xs text-blue-400 mono font-bold">2005</div>
+                    <div class="text-sm text-gray-300">与国家紧密合作研发出首块国产溅射靶材，开启<strong class="text-white">靶材国产化</strong>征程</div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -left-[2.15rem] top-1 w-3 h-3 rounded-full bg-blue-400 ring-4 ring-blue-400/20"></div>
+                    <div class="text-xs text-blue-400 mono font-bold">2017</div>
+                    <div class="text-sm text-gray-300">创业板上市（300666），深耕超高纯金属靶材，渠道关系体系建立</div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -left-[2.15rem] top-1 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20"></div>
+                    <div class="text-xs text-cyan-400 mono font-bold">2022</div>
+                    <div class="text-sm text-gray-300">顺客户需求<strong class="text-white">入局半导体零部件</strong>，平台化布局启动</div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -left-[2.15rem] top-1 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20"></div>
+                    <div class="text-xs text-cyan-400 mono font-bold">2023</div>
+                    <div class="text-sm text-gray-300">明确将半导体精密零部件确立为<strong class="text-white">第二增长曲线</strong></div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -left-[2.15rem] top-1 w-3 h-3 rounded-full bg-green-400 ring-4 ring-green-400/20"></div>
+                    <div class="text-xs text-green-400 mono font-bold">2026.02</div>
+                    <div class="text-sm text-gray-300">收购北交所上市公司<strong class="text-white">凯德石英</strong>，卡位半导体石英件高价值环节</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Matrix -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- 靶材 -->
+        <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center">
+                    <span class="material-icons-round text-blue-400 text-lg">layers</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-sm">靶材业务 — 垂直一体化</h3>
+                    <p class="text-xs text-gray-500">从高纯冶金粉末到溅射靶材，全球出货量第一</p>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-800/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+                        <span class="text-sm text-gray-300">铝靶</span>
+                    </div>
+                    <span class="text-xs text-gray-500 mono">~1万元/枚 · 量最大</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-800/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+                        <span class="text-sm text-gray-300">钛靶</span>
+                    </div>
+                    <span class="text-xs text-gray-500 mono">2-5万元/枚 · 铝配套</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-800/50 border border-blue-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                        <span class="text-sm text-white font-medium">钽靶</span>
+                    </div>
+                    <span class="text-xs text-blue-400 mono">10-12万元/枚 · 先进制程</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-800/50 border border-blue-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                        <span class="text-sm text-white font-medium">铜靶</span>
+                    </div>
+                    <span class="text-xs text-blue-400 mono">5-6万元/枚 · 增速最快 · 背部供电</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-800/50 border border-blue-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+                        <span class="text-sm text-white font-medium">钨靶</span>
+                    </div>
+                    <span class="text-xs text-blue-400 mono">20-24万元/枚 · 存储用</span>
+                </div>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-blue-500/8 border border-blue-500/15 text-xs text-gray-400">
+                <strong class="text-blue-300">垂直一体化路径：</strong>高纯冶金粉末（6N铜/7N铝）→ 靶坯 → 溅射靶材 → 应用于芯片制造
+            </div>
+        </div>
+
+        <!-- 零部件 -->
+        <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/15 flex items-center justify-center">
+                    <span class="material-icons-round text-cyan-400 text-lg">precision_manufacturing</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-sm">零部件业务 — 平台化多产品矩阵</h3>
+                    <p class="text-xs text-gray-500">全球少有的零部件平台化布局企业</p>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="p-3 rounded-xl bg-gray-800/50 border border-cyan-500/20">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm text-white font-medium">睿昇科技（核心子公司）</span>
+                        <span class="tag bg-cyan-500/15 text-cyan-300 text-[10px]">八大产品线 · SKU 13w+</span>
+                    </div>
+                    <p class="text-xs text-gray-500">Shower Head · 硅电极 · 腔体 · Gas Box/Line · 静电吸盘 · Heater · 陶瓷件等</p>
+                </div>
+                <div class="p-3 rounded-xl bg-gray-800/50">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm text-gray-300">晶丰芯驰</span>
+                        <span class="text-xs text-gray-500">第三代半导体 SiC</span>
+                    </div>
+                    <p class="text-xs text-gray-500">碳化硅材料及相关产品，导电型/半绝缘型</p>
+                </div>
+                <div class="p-3 rounded-xl bg-gray-800/50 border border-green-500/20">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm text-green-300 font-medium">凯德石英（2026.02新收购）</span>
+                        <span class="tag bg-green-500/15 text-green-300 text-[10px]">北交所上市</span>
+                    </div>
+                    <p class="text-xs text-gray-500">半导体芯片及光伏用石英件，承接强大产品力 + 江丰渠道能力</p>
+                </div>
+                <div class="p-3 rounded-xl bg-gray-800/50 border border-amber-500/20">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm text-amber-300 font-medium">静电吸盘项目（ESC）</span>
+                        <span class="tag bg-amber-500/15 text-amber-300 text-[10px]">高毛利65%</span>
+                    </div>
+                    <p class="text-xs text-gray-500">买断韩国KSTS技术与产品，年产5100个，产值10-12亿</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 财务概览 -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">财务经营全景</h3>
+        <p class="text-sm text-gray-400 leading-relaxed mb-4">整个半导体行业已经从2023年的周期底部走出来，24-25年进入景气上行周期。靶材作为公司传统稳定业务，是顺周期演绎的；而零部件业务现在已经进入收入加速放量阶段，公司的利润弹性逐步被打开。</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center p-4 rounded-xl bg-gray-800/40">
+                <div class="text-2xl font-bold text-white mono">97%<span class="text-sm text-gray-500">+</span></div>
+                <div class="text-xs text-gray-500 mt-1">靶材产能利用率</div>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-gray-800/40">
+                <div class="text-2xl font-bold text-white mono">101%</div>
+                <div class="text-xs text-gray-500 mt-1">靶材产销率</div>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-gray-800/40">
+                <div class="text-2xl font-bold text-cyan-400 mono">69%</div>
+                <div class="text-xs text-gray-500 mt-1">零部件3年CAGR</div>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-gray-800/40">
+                <div class="text-2xl font-bold text-green-400 mono">30%+</div>
+                <div class="text-xs text-gray-500 mt-1">全球靶材市占率</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== PAGE 3: 靶材·行业 ========== -->
+<div id="p3" class="section">
+    <div class="flex items-center gap-2 mb-6">
+        <span class="material-icons-round text-blue-400">trending_up</span>
+        <h2 class="text-xl font-bold text-white">核心看点一：靶材 — 宏观与行业逻辑</h2>
+    </div>
+    <p class="text-sm text-gray-500 mb-6">"先进制程扩产 + 涨价"，带动半导体用靶材量价齐升</p>
+
+    <!-- 宏观传导链 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-blue-400 text-lg">hub</span>
+            宏观传导逻辑
+        </h3>
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+            <div class="px-4 py-2 rounded-xl bg-blue-500/15 border border-blue-500/25 text-sm text-blue-300 font-medium">AI 算力需求高增</div>
+            <span class="material-icons-round text-gray-600">arrow_forward</span>
+            <div class="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sm text-blue-200">半导体高景气周期</div>
+            <span class="material-icons-round text-gray-600">arrow_forward</span>
+            <div class="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sm text-blue-200">芯片加速扩产</div>
+            <span class="material-icons-round text-gray-600">arrow_forward</span>
+            <div class="px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/25 text-sm text-cyan-300 font-bold">靶材需求刚性增长</div>
+        </div>
+        <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700">
+            <p class="text-sm text-gray-400 leading-relaxed">
+                <strong class="text-white">靶材的核心作用：</strong>搭配 PVD 机台，通过高能离子束撞击靶材，把金属沉积到基底表面，形成芯片制造所需的<span class="text-blue-300">导电层、阻挡层</span>等功能性薄膜。就像<strong class="text-white">打印机墨盒</strong>一样，只要机台在跑，靶材就会持续消耗，需求的刚性非常强。
+            </p>
+        </div>
+    </div>
+
+    <!-- 竞争格局 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-2">全球 CR2 市占率</div>
+            <div class="text-4xl font-extrabold text-white mono mb-1">&gt;85%</div>
+            <div class="text-xs text-gray-500">日矿金属 ~50% + 江丰电子 ~30%+</div>
+            <div class="text-xs text-blue-400 mt-2">典型寡头竞争格局</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-2">2026E 靶材市场空间</div>
+            <div class="text-4xl font-extrabold text-blue-400 mono mb-1">140<span class="text-lg text-gray-500">亿</span></div>
+            <div class="text-xs text-gray-500">半导体用高纯溅射靶材</div>
+            <div class="text-xs text-cyan-400 mt-2">2030E → 210亿</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-2">先进制程扩产增速</div>
+            <div class="text-4xl font-extrabold text-green-400 mono mb-1">18%</div>
+            <div class="text-xs text-gray-500">VS 成熟制程 6%</div>
+            <div class="text-xs text-green-400 mt-2">先进制程是增长核心</div>
+        </div>
+    </div>
+
+    <!-- 全球扩产数据 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-5 flex items-center gap-2">
+            <span class="material-icons-round text-blue-400 text-lg">factory</span>
+            2026年全球扩产大年 — 资本开支全面上调
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="p-5 rounded-xl bg-red-500/5 border border-red-500/15">
+                <div class="text-xs text-red-400 font-bold uppercase mb-2">中国大陆 CAPEX</div>
+                <div class="text-2xl font-bold text-white mono">$320<span class="text-sm text-gray-500 ml-1">亿</span></div>
+                <div class="text-xs text-red-400 mono mt-1">同比 +23%</div>
+                <div class="text-xs text-gray-500 mt-2">存储 $120-140亿 + 先进逻辑 $100-120亿 + 成熟逻辑 $80亿</div>
+            </div>
+            <div class="p-5 rounded-xl bg-blue-500/5 border border-blue-500/15">
+                <div class="text-xs text-blue-400 font-bold uppercase mb-2">台积电 CAPEX</div>
+                <div class="text-2xl font-bold text-white mono">$520-560<span class="text-sm text-gray-500 ml-1">亿</span></div>
+                <div class="text-xs text-blue-400 mono mt-1">连续3年 +30% 以上</div>
+                <div class="text-xs text-gray-500 mt-2">明确增加先进制程封装建厂计划</div>
+            </div>
+            <div class="p-5 rounded-xl bg-purple-500/5 border border-purple-500/15">
+                <div class="text-xs text-purple-400 font-bold uppercase mb-2">海外存储 CAPEX</div>
+                <div class="text-2xl font-bold text-white mono">$835<span class="text-sm text-gray-500 ml-1">亿</span></div>
+                <div class="text-xs text-purple-400 mono mt-1">DRAM $613亿 + NAND $222亿</div>
+                <div class="text-xs text-gray-500 mt-2">高端存储扩产逻辑强劲</div>
+            </div>
+        </div>
+
+        <!-- 先进制程产能趋势 -->
+        <h4 class="text-sm font-bold text-gray-400 mb-4">全球300mm晶圆产能 & 先进制程趋势</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-gray-400">全球300mm产能 CAGR</span>
+                        <span class="text-blue-400 mono font-bold">~7%</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-gray-500">
+                        <span class="mono w-10">2024</span>
+                        <div class="progress-bar flex-1"><div class="progress-fill bg-gradient-to-r from-blue-600 to-blue-400" style="width:75%"></div></div>
+                        <span class="mono w-20 text-right">→ 2028</span>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1">至2028年达 <strong class="text-white">1,110万片/月</strong></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-gray-400">7nm及以下 CAGR</span>
+                        <span class="text-cyan-400 mono font-bold">~14%</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-center">
+                            <div class="text-xs mono text-gray-500">2024</div>
+                            <div class="text-sm font-bold text-white">85万</div>
+                        </div>
+                        <div class="flex-1 h-1 bg-gray-800 rounded relative">
+                            <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-600 to-cyan-400 rounded" style="width:60%"></div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xs mono text-gray-500">2028</div>
+                            <div class="text-sm font-bold text-cyan-400">140万</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-gray-400">2nm及以下（激进扩张）</span>
+                        <span class="text-green-400 mono font-bold">150%+</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-center">
+                            <div class="text-xs mono text-gray-500">2025</div>
+                            <div class="text-sm font-bold text-white">&lt;20万</div>
+                        </div>
+                        <div class="flex-1 h-1 bg-gray-800 rounded relative">
+                            <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-green-600 to-green-400 rounded" style="width:40%"></div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xs mono text-gray-500">2028</div>
+                            <div class="text-sm font-bold text-green-400">&gt;50万</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <div class="p-4 rounded-xl bg-gray-800/50">
+                    <div class="text-xs text-blue-400 font-bold mb-1">台积电先进逻辑（N3/N2/A16）</div>
+                    <div class="text-sm text-gray-300">2025年 <strong class="text-white">32.5万片/月</strong> → 2028年 <strong class="text-blue-300">71.5万片/月</strong></div>
+                </div>
+                <div class="p-4 rounded-xl bg-gray-800/50">
+                    <div class="text-xs text-red-400 font-bold mb-1">中国大陆逻辑扩产</div>
+                    <div class="text-sm text-gray-300">2026年 中芯/华虹/华为/永芯 各扩产 <strong class="text-white">1.5-2万片/月</strong>，合计 <strong class="text-red-300">5-6万片/月</strong></div>
+                </div>
+                <div class="p-4 rounded-xl bg-gray-800/50">
+                    <div class="text-xs text-amber-400 font-bold mb-1">中国存储扩产</div>
+                    <div class="text-sm text-gray-300">长鑫：2025年底达 <strong class="text-white">30万片/月</strong>（全球DRAM ~15%）；长存：启动三期，推进232层+</div>
+                </div>
+                <div class="p-4 rounded-xl bg-gray-800/50 border border-amber-500/20">
+                    <div class="text-xs text-amber-400 font-bold mb-1">存储国产替代长期测算</div>
+                    <div class="text-sm text-gray-300">大陆需求占比 <strong class="text-white">30%</strong>，若全部自供约110万片/月。未来5年需翻倍至220万片/月，需新增约180万片/月，<strong class="text-amber-300">年均新增约36万片/月</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 预期差 -->
+    <div class="p-5 rounded-2xl bg-amber-500/5 border border-amber-500/15">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="material-icons-round text-amber-400 text-sm">psychology</span>
+            <span class="text-sm font-bold text-amber-300">预期差</span>
+        </div>
+        <p class="text-sm text-gray-400">2026年受先进逻辑扩产潮带动，<strong class="text-white">半导体板块依旧为大年的逻辑</strong>尚未被市场充分交易。预期后续跟随算力板块行情演绎，由 <strong class="text-blue-300">Fab 涨带动设备、靶材板块补涨</strong>。存储方面，实际扩产 NAND/DRAM 各5-6万片/月，市场乐观预期为7-8万片/月。</p>
+    </div>
+</div>
+
+<!-- ========== PAGE 4: 靶材·公司 ========== -->
+<div id="p4" class="section">
+    <div class="flex items-center gap-2 mb-6">
+        <span class="material-icons-round text-blue-400">show_chart</span>
+        <h2 class="text-xl font-bold text-white">核心看点一：靶材 — 公司量价齐升</h2>
+    </div>
+    <p class="text-sm text-gray-500 mb-6">供需紧平衡背景下大量产能即将释放，靶材业务实现量价齐升</p>
+
+    <!-- 供需+涨价 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+                <span class="material-icons-round text-red-400 text-lg">balance</span>
+                供需紧平衡 · 确定性涨价
+            </h3>
+            <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/15">
+                    <div class="text-xs text-red-400 font-bold mb-2">需求侧验证</div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <div class="text-sm text-gray-400">江丰产能利用率</div>
+                            <div class="text-xl font-bold text-white mono">97.11%</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400">江丰产销率</div>
+                            <div class="text-xl font-bold text-white mono">100.82%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-500/5 border border-blue-500/15">
+                    <div class="text-xs text-blue-400 font-bold mb-2">全球龙头 JX 金属动向</div>
+                    <p class="text-sm text-gray-400">上修2025财年全年指引，营业利润 <strong class="text-white">1,500亿日元</strong>（YoY +33.3%），上修2027-2030年靶材业务利润率至 <strong class="text-blue-300">25-30%</strong> 区间。12月已分品类涨价 <strong class="text-red-300">30-50%</strong>。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-green-500/5 border border-green-500/15">
+                    <div class="text-xs text-green-400 font-bold mb-2">江丰策略：小幅涨价 + 抢份额</div>
+                    <p class="text-sm text-gray-400">涨价幅度小于日矿，利用即将释放的大量产能<strong class="text-green-300">抢占更多市场份额</strong>，在涨价的同时进一步提升市占率。量价齐升，会在短期内提供很大的收入利润增长。</p>
+                </div>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-gray-800/50 text-xs text-gray-500 leading-relaxed">
+                <strong class="text-white">涨价本质：</strong>核心不是单纯原材料涨价传导，而是<strong class="text-blue-300">供需紧平衡带来的结构性涨价</strong>，逻辑更硬，利润更高。卖方话语权大幅提升。
+            </div>
+        </div>
+
+        <!-- 产能扩张 -->
+        <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+                <span class="material-icons-round text-green-400 text-lg">add_business</span>
+                产能扩张计划
+            </h3>
+            <div class="p-4 rounded-xl bg-green-500/5 border border-green-500/15 mb-4">
+                <div class="text-xs text-green-400 font-bold uppercase mb-2">宁波在建项目</div>
+                <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-2xl font-bold text-white mono">+45%</span>
+                    <span class="text-sm text-gray-500">现有产能</span>
+                </div>
+                <p class="text-xs text-gray-500">预计 2026H2 逐渐投产，宁波5.2万 + 海宁1.8万 = 新增产能 <strong class="text-white">69,372个/年</strong></p>
+            </div>
+            <div class="text-xs text-gray-400 font-bold uppercase mb-3">分品类产能扩张详情</div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="text-gray-500 border-b border-gray-800">
+                            <th class="text-left py-2 font-medium">品类</th>
+                            <th class="text-right py-2 font-medium">现有产能</th>
+                            <th class="text-right py-2 font-medium">韩国基地</th>
+                            <th class="text-right py-2 font-medium">宁波+海宁</th>
+                            <th class="text-right py-2 font-medium">扩产比例</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr class="table-row border-b border-gray-800/50">
+                            <td class="py-2">铝靶</td>
+                            <td class="py-2 text-right mono">74,567</td>
+                            <td class="py-2 text-right mono">1,800</td>
+                            <td class="py-2 text-right mono">25,250</td>
+                            <td class="py-2 text-right mono text-blue-400">33.9%</td>
+                        </tr>
+                        <tr class="table-row border-b border-gray-800/50">
+                            <td class="py-2">钛靶</td>
+                            <td class="py-2 text-right mono">33,400</td>
+                            <td class="py-2 text-right mono">1,800</td>
+                            <td class="py-2 text-right mono">15,327</td>
+                            <td class="py-2 text-right mono text-blue-400">45.9%</td>
+                        </tr>
+                        <tr class="table-row border-b border-gray-800/50">
+                            <td class="py-2 text-cyan-300">钽靶（含钽环）</td>
+                            <td class="py-2 text-right mono">16,336</td>
+                            <td class="py-2 text-right mono">4,200</td>
+                            <td class="py-2 text-right mono">10,783</td>
+                            <td class="py-2 text-right mono text-cyan-400 font-bold">66.0%</td>
+                        </tr>
+                        <tr class="table-row border-b border-gray-800/50">
+                            <td class="py-2 text-cyan-300">铜靶</td>
+                            <td class="py-2 text-right mono">30,626</td>
+                            <td class="py-2 text-right mono">4,500</td>
+                            <td class="py-2 text-right mono">18,012</td>
+                            <td class="py-2 text-right mono text-cyan-400 font-bold">58.8%</td>
+                        </tr>
+                        <tr class="font-bold border-t border-gray-700">
+                            <td class="py-2 text-white">合计</td>
+                            <td class="py-2 text-right mono text-white">154,930</td>
+                            <td class="py-2 text-right mono">12,300</td>
+                            <td class="py-2 text-right mono text-blue-300">69,372</td>
+                            <td class="py-2 text-right mono text-blue-400">44.8%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3 text-xs text-gray-500"><strong class="text-blue-300">注意：</strong>先进制程用的钽靶、铜靶扩产比例最高（66%/58.8%），精准匹配高端需求。</div>
+        </div>
+    </div>
+
+    <!-- 客户结构 -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-blue-400 text-lg">groups</span>
+            主要客户结构 & 2025 增速预期
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-xs text-gray-500 border-b border-gray-800">
+                        <th class="text-left py-3 font-medium">客户</th>
+                        <th class="text-left py-3 font-medium">业务类型</th>
+                        <th class="text-right py-3 font-medium">2024 收入（亿元）</th>
+                        <th class="text-right py-3 font-medium">2025E 增速</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-300">
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">中芯国际</td><td class="py-2.5">靶材</td><td class="py-2.5 text-right mono">3+</td><td class="py-2.5 text-right text-green-400 mono">20-30%</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">台积电</td><td class="py-2.5">靶材</td><td class="py-2.5 text-right mono">3+</td><td class="py-2.5 text-right text-green-400 mono">20-30%</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">华力</td><td class="py-2.5">靶材</td><td class="py-2.5 text-right mono">3+</td><td class="py-2.5 text-right text-green-400 mono">20-30%</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">长存</td><td class="py-2.5">靶材+零部件</td><td class="py-2.5 text-right mono">2+</td><td class="py-2.5 text-right text-green-400 mono">30%</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">SK 海力士</td><td class="py-2.5">靶材</td><td class="py-2.5 text-right mono">2+</td><td class="py-2.5 text-right text-cyan-400 mono font-bold">翻倍</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">长鑫</td><td class="py-2.5">靶材+零部件</td><td class="py-2.5 text-right mono">1+</td><td class="py-2.5 text-right text-green-400 mono">60%</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">联电</td><td class="py-2.5">靶材</td><td class="py-2.5 text-right mono">1+</td><td class="py-2.5 text-right text-green-400 mono">20-30%</td></tr>
+                    <tr class="table-row border-b border-gray-800/50"><td class="py-2.5 font-medium text-white">华为系</td><td class="py-2.5">零部件</td><td class="py-2.5 text-right mono">1+</td><td class="py-2.5 text-right text-cyan-400 mono font-bold">翻倍至1.5亿+</td></tr>
+                    <tr class="table-row"><td class="py-2.5 font-medium text-white">北方华创</td><td class="py-2.5">零部件</td><td class="py-2.5 text-right mono">2+</td><td class="py-2.5 text-right text-cyan-400 mono font-bold">翻倍至4亿</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3 rounded-xl bg-blue-500/5 border border-blue-500/15">
+            <p class="text-xs text-gray-400"><strong class="text-blue-300">预期差：</strong>公司产能大量释放 + 供需紧平衡 + 确定性涨价。市场份额：江丰半导体靶材出货量全球第一、销售额全球第二，市占率 &gt;30%（日矿 ~50%），先进制程市占率 ~50%。</p>
+        </div>
+    </div>
+</div>
+
+<!-- ========== PAGE 5: 零部件·行业 ========== -->
+<div id="p5" class="section">
+    <div class="flex items-center gap-2 mb-6">
+        <span class="material-icons-round text-cyan-400">precision_manufacturing</span>
+        <h2 class="text-xl font-bold text-white">核心看点二：零部件 — 行业与公司</h2>
+    </div>
+    <p class="text-sm text-gray-500 mb-6">"先进制程扩产 + 国产替代去日化"，零部件自主可控需求迅速释放</p>
+
+    <!-- 国产化率对比 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-red-400 text-lg">flag</span>
+            国产替代 — "卡脖子"突破迫在眉睫
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+            <div>
+                <div class="text-xs text-green-400 font-bold mb-3">金属机械件 — 国产化率较高</div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="flex-1">
+                        <div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-green-600 to-green-400" style="width:55%"></div></div>
+                    </div>
+                    <span class="text-sm font-bold text-green-400 mono w-12 text-right">&gt;50%</span>
+                </div>
+                <p class="text-xs text-gray-500">金属工艺件（反应腔、传输腔、内衬、匀气盘等）+ 金属结构件（托盘、冷却板等）</p>
+            </div>
+            <div>
+                <div class="text-xs text-red-400 font-bold mb-3">非金属核心件 — 国产化率极低</div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="flex-1">
+                        <div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-red-600 to-red-400" style="width:8%"></div></div>
+                    </div>
+                    <span class="text-sm font-bold text-red-400 mono w-12 text-right">&lt;10%</span>
+                </div>
+                <p class="text-xs text-gray-500">石英件、陶瓷件、硅部件、<strong class="text-white">静电吸盘</strong>、加热器等关键非金属零部件 — <span class="text-red-300">替换空间巨大</span></p>
+            </div>
+        </div>
+        <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/15">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="material-icons-round text-red-400 text-sm">warning</span>
+                <span class="text-xs font-bold text-red-300">去日化 — 2026年半导体板块全年主线</span>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed">2月24日，商务部公告将 <strong class="text-white">20家日本实体</strong> 列入出口管制管控名单，中日半导体博弈走向"双向反制"。半导体设备"去日化"逻辑下<strong class="text-red-300">国产替代节奏将大幅加快</strong>，日本长期占优的切割、检测、清洗等领域预计将率先受益。去日化趋势将成为 2026 年半导体板块贯穿全年的主线。</p>
+        </div>
+    </div>
+
+    <!-- 零部件分类 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-4">半导体精密零部件分类 & 设备成本占比</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="text-gray-500 border-b border-gray-800">
+                        <th class="text-left py-2.5 font-medium">分类</th>
+                        <th class="text-center py-2.5 font-medium">成本占比</th>
+                        <th class="text-left py-2.5 font-medium">具体类别</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-300">
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">机械类</td>
+                        <td class="py-2.5 text-center mono text-blue-400">20-40%</td>
+                        <td class="py-2.5">金属工艺件（反应腔、传输腔等）· 金属结构件 · 非金属件（石英、陶瓷、硅、<strong class="text-cyan-300">静电卡盘</strong>等）</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">电气类</td>
+                        <td class="py-2.5 text-center mono">10-20%</td>
+                        <td class="py-2.5">射频电源、射频匹配器、远程等离子源、工控电脑等</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">机电一体类</td>
+                        <td class="py-2.5 text-center mono">10-25%</td>
+                        <td class="py-2.5">EFEM、机械手、加热带、腔体模组、温控系统等</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">气/液/真空类</td>
+                        <td class="py-2.5 text-center mono">10-30%</td>
+                        <td class="py-2.5">气柜、气体管路、干泵、分子泵、真空阀门等</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">光学类</td>
+                        <td class="py-2.5 text-center mono text-amber-400">55%</td>
+                        <td class="py-2.5">光学元件、光栅、激光源、物镜等</td>
+                    </tr>
+                    <tr class="table-row">
+                        <td class="py-2.5 text-white font-medium">其他</td>
+                        <td class="py-2.5 text-center mono">4-8%</td>
+                        <td class="py-2.5">仪器仪表（气体流量计、真空压力计等）、定制装置、耗材</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">精密零部件属于<strong class="text-white">耗材</strong>，替换周期从几个月到两年不等，新增需求和存量需求均占很大比重。</div>
+    </div>
+
+    <!-- 公司布局 -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-cyan-400 text-lg">account_tree</span>
+            公司层面：平台化策略重点布局"卡脖子"技术
+        </h3>
+        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            半导体零部件行业竞争格局比较分散，行业里的玩家大多专精于某一个细分领域（如富创精密只做金属件，珂玛只做陶瓷件）。而江丰电子的<strong class="text-cyan-300">差异化优势</strong>在于：通过<strong class="text-white">内生 + 外延</strong>策略，打造了全球少有的零部件<strong class="text-cyan-300">平台化产品矩阵</strong>，能实现渠道共享资源复用，更全面地吃到去日化的红利。
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-cyan-500/5 border border-cyan-500/15">
+                <div class="text-xs text-cyan-400 font-bold mb-2">睿昇科技（核心主体）</div>
+                <p class="text-xs text-gray-400 leading-relaxed">涵盖八大产品线 — 几乎所有机械工艺件与结构件，SKU达 <strong class="text-white">13万+</strong>。PVD/CVD/刻蚀设备用金属件已量产。</p>
+                <p class="text-xs text-gray-400 mt-2">重点布局：<strong class="text-cyan-300">静电吸盘、硅/石英/陶瓷件、加热器</strong>（国产化率仅5%）</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/15">
+                <div class="text-xs text-amber-400 font-bold mb-2">静电吸盘（ESC）项目</div>
+                <p class="text-xs text-gray-400 leading-relaxed">与 KSTS 合作（<strong class="text-white">买断技术与产品</strong>），KSTS 已通过 BFHC 验证。项目归属睿昇科技，未达产前先贴牌售卖。</p>
+                <div class="mt-2 flex gap-3 text-xs">
+                    <div><span class="text-gray-500">年产量</span><br/><strong class="text-white">5,100个</strong></div>
+                    <div><span class="text-gray-500">产值</span><br/><strong class="text-amber-300">10-12亿</strong></div>
+                    <div><span class="text-gray-500">毛利</span><br/><strong class="text-green-400">~65%</strong></div>
+                </div>
+            </div>
+            <div class="p-4 rounded-xl bg-green-500/5 border border-green-500/15">
+                <div class="text-xs text-green-400 font-bold mb-2">凯德石英（2026.02新收购）</div>
+                <p class="text-xs text-gray-400 leading-relaxed">北交所上市公司，主营半导体芯片及光伏用石英件，产品力很强。承接其产品力，配合江丰的渠道能力，<strong class="text-green-300">卡位国产化率极低的半导体石英件</strong>。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== PAGE 6: 零部件·经营 ========== -->
+<div id="p6" class="section">
+    <div class="flex items-center gap-2 mb-6">
+        <span class="material-icons-round text-cyan-400">insights</span>
+        <h2 class="text-xl font-bold text-white">核心看点二：零部件 — 经营表现与平台化</h2>
+    </div>
+    <p class="text-sm text-gray-500 mb-6">可达市场空间广阔，2026年首次实现盈利，利润端放量</p>
+
+    <!-- 经营KPI -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="glass-card rounded-2xl p-5">
+            <div class="text-[10px] text-gray-500 uppercase font-bold mb-2">3年CAGR</div>
+            <div class="text-3xl font-extrabold text-cyan-400 mono">69%</div>
+            <div class="text-xs text-gray-500 mt-1">零部件收入高增长</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+            <div class="text-[10px] text-gray-500 uppercase font-bold mb-2">2025E 营收</div>
+            <div class="text-3xl font-extrabold text-white mono">10.9<span class="text-sm text-gray-500 ml-1">亿</span></div>
+            <div class="text-xs text-gray-500 mt-1">毛利率 29%，盈亏平衡</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border-l-2 border-green-500">
+            <div class="text-[10px] text-gray-500 uppercase font-bold mb-2">2026E 增速</div>
+            <div class="text-3xl font-extrabold text-green-400 mono">35%</div>
+            <div class="text-xs text-green-400/70 mt-1">首次利润端放量</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+            <div class="text-[10px] text-gray-500 uppercase font-bold mb-2">远期净利率</div>
+            <div class="text-3xl font-extrabold text-white mono">15%<span class="text-sm text-gray-500">+</span></div>
+            <div class="text-xs text-gray-500 mt-1">参考MKS 12% + ESC龙头30%</div>
+        </div>
+    </div>
+
+    <!-- 可达市场 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-blue-400 text-lg">storefront</span>
+            可达市场空间 & 产品收入预测
+        </h3>
+        <div class="flex items-center gap-4 mb-6 p-4 rounded-xl bg-blue-500/5 border border-blue-500/15">
+            <div class="text-center">
+                <div class="text-xs text-gray-500">2025E TAM</div>
+                <div class="text-2xl font-bold text-white mono">380<span class="text-sm text-gray-500 ml-1">亿</span></div>
+            </div>
+            <span class="material-icons-round text-gray-600 text-2xl">trending_flat</span>
+            <div class="text-center">
+                <div class="text-xs text-gray-500">2030E TAM</div>
+                <div class="text-2xl font-bold text-blue-400 mono">635<span class="text-sm text-gray-500 ml-1">亿</span></div>
+            </div>
+            <div class="ml-auto text-xs text-gray-500">目前已量产项目</div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="text-gray-500 border-b border-gray-800">
+                        <th class="text-left py-2.5 font-medium">产品</th>
+                        <th class="text-right py-2.5 font-medium">2025 市场规模</th>
+                        <th class="text-right py-2.5 font-medium">目标规模</th>
+                        <th class="text-right py-2.5 font-medium">2025E 收入</th>
+                        <th class="text-right py-2.5 font-medium">2030 份额</th>
+                        <th class="text-right py-2.5 font-medium">2030E 收入</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-300">
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">Shower Head 气体分布头</td>
+                        <td class="py-2.5 text-right mono">88亿</td>
+                        <td class="py-2.5 text-right mono">126亿(2030)</td>
+                        <td class="py-2.5 text-right mono">4亿</td>
+                        <td class="py-2.5 text-right mono">10%</td>
+                        <td class="py-2.5 text-right mono text-cyan-400">12.6亿</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">硅电极</td>
+                        <td class="py-2.5 text-right mono">69亿</td>
+                        <td class="py-2.5 text-right mono">96亿(2030)</td>
+                        <td class="py-2.5 text-right mono">1.2亿</td>
+                        <td class="py-2.5 text-right mono">10%</td>
+                        <td class="py-2.5 text-right mono text-cyan-400">9.6亿</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50 bg-amber-500/3">
+                        <td class="py-2.5 text-amber-300 font-bold">静电吸盘 ESC</td>
+                        <td class="py-2.5 text-right mono">122亿</td>
+                        <td class="py-2.5 text-right mono">166亿(2032)</td>
+                        <td class="py-2.5 text-right mono">0.5亿</td>
+                        <td class="py-2.5 text-right mono">10%</td>
+                        <td class="py-2.5 text-right mono text-amber-300 font-bold">16.6亿</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">Chamber Parts 腔体件</td>
+                        <td class="py-2.5 text-right mono">41亿</td>
+                        <td class="py-2.5 text-right mono">84亿(2035)</td>
+                        <td class="py-2.5 text-right mono">4亿</td>
+                        <td class="py-2.5 text-right mono">15%</td>
+                        <td class="py-2.5 text-right mono text-cyan-400">12.8亿</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2.5 text-white font-medium">Gas Box/Line</td>
+                        <td class="py-2.5 text-right mono">8亿</td>
+                        <td class="py-2.5 text-right mono">13亿(2033)</td>
+                        <td class="py-2.5 text-right mono">1亿</td>
+                        <td class="py-2.5 text-right mono">15%</td>
+                        <td class="py-2.5 text-right mono text-cyan-400">2.0亿</td>
+                    </tr>
+                    <tr class="table-row">
+                        <td class="py-2.5 text-amber-300 font-bold">ESC用 Heater</td>
+                        <td class="py-2.5 text-right mono">50.4亿(2026E)</td>
+                        <td class="py-2.5 text-right mono">150亿(2030)</td>
+                        <td class="py-2.5 text-right mono">0.3亿</td>
+                        <td class="py-2.5 text-right mono">10%</td>
+                        <td class="py-2.5 text-right mono text-amber-300 font-bold">15.0亿</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 平台化布局 -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-purple-400 text-lg">hub</span>
+            体外业务平台化布局
+        </h3>
+        <p class="text-sm text-gray-400 mb-4">实控人姚力军先生为全球高纯靶材权威专家，曾任霍尼韦尔大中华区总经理，现任公司CTO，目标创立 <strong class="text-white">5家上市公司</strong>。董事长边逸军先生为复旦系+中芯系。公司与北方华创深度合作，渠道关系丰富。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-cyan-400 font-bold mb-1">睿昇科技（零部件）</div>
+                <span class="text-gray-400">控股 · 服务芯片八大工艺核心零部件，十余条专线</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-purple-400 font-bold mb-1">润平电子（CMP材料）</div>
+                <span class="text-gray-400">联营 · 抛光垫、抛光液等CMP相关产品</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-cyan-400 font-bold mb-1">晶丰芯驰（SiC）</div>
+                <span class="text-gray-400">控股 · 碳化硅材料，导电型/半绝缘型</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-purple-400 font-bold mb-1">芯丰精密（3D IC）</div>
+                <span class="text-gray-400">联营 · 3D IC工艺，9款量产产品，已交付国内大客户</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-purple-400 font-bold mb-1">江丰同芯（SiC覆铜基板）</div>
+                <span class="text-gray-400">联营 · IGBT陶瓷铜基板，DBC/AMB/DPC/DBA专线</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-green-400 font-bold mb-1">凯德石英（石英件）</div>
+                <span class="text-gray-400">控股 · 半导体芯片及光伏用石英件</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-gray-400 font-bold mb-1">创润新材 / 同创普润</div>
+                <span class="text-gray-400">靶材原材料 · 高纯钛/铝/钽/铜</span>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50 text-xs">
+                <div class="text-gray-400 font-bold mb-1">芯微精密 / 荆芯科技</div>
+                <span class="text-gray-400">磁器件车载方案 / 售后服务</span>
+            </div>
+        </div>
+        <div class="mt-4 p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/15 text-xs text-gray-400">
+            <strong class="text-cyan-300">平台化优势 PROs：</strong>方便客户做供应商管理，各业务渠道资源共享。内生 + 外延的结合，保证了公司的技术和产品始终处于行业先进水平。相比富创精密（专注机械件）、珂玛科技（专注陶瓷件），江丰是<strong class="text-white">全球唯一一家平台化零部件企业</strong>。
+        </div>
+    </div>
+</div>
+
+<!-- ========== PAGE 7: 盈利与估值 ========== -->
+<div id="p7" class="section">
+    <div class="flex items-center gap-2 mb-6">
+        <span class="material-icons-round text-green-400">monetization_on</span>
+        <h2 class="text-xl font-bold text-white">盈利预测与估值</h2>
+    </div>
+
+    <!-- 靶材分品类 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-blue-400 text-lg">layers</span>
+            靶材业务 — 分品类收入预测（亿元）
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="text-gray-500 border-b border-gray-800">
+                        <th class="text-left py-2.5 font-medium">品类</th>
+                        <th class="text-left py-2.5 font-medium">特征</th>
+                        <th class="text-right py-2.5 font-medium">2023</th>
+                        <th class="text-right py-2.5 font-medium">2024</th>
+                        <th class="text-right py-2.5 font-medium text-blue-400">2025E</th>
+                        <th class="text-right py-2.5 font-medium text-blue-400">2026E</th>
+                        <th class="text-right py-2.5 font-medium text-blue-400">2027E</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-300">
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium">铝靶</td>
+                        <td class="py-2 text-gray-500">量最大，毛利最低</td>
+                        <td class="py-2 text-right mono">3.09</td>
+                        <td class="py-2 text-right mono">4.50</td>
+                        <td class="py-2 text-right mono">4.72</td>
+                        <td class="py-2 text-right mono">5.43</td>
+                        <td class="py-2 text-right mono">5.70</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium">钛靶</td>
+                        <td class="py-2 text-gray-500">铝配套</td>
+                        <td class="py-2 text-right mono">2.72</td>
+                        <td class="py-2 text-right mono">4.50</td>
+                        <td class="py-2 text-right mono">5.76</td>
+                        <td class="py-2 text-right mono">7.66</td>
+                        <td class="py-2 text-right mono">9.19</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50 bg-blue-500/3">
+                        <td class="py-2 font-medium text-blue-300">钽靶</td>
+                        <td class="py-2 text-blue-400">先进制程，与铜/合金搭配</td>
+                        <td class="py-2 text-right mono">7.87</td>
+                        <td class="py-2 text-right mono">10.94</td>
+                        <td class="py-2 text-right mono">14.00</td>
+                        <td class="py-2 text-right mono font-bold text-blue-300">19.05</td>
+                        <td class="py-2 text-right mono font-bold text-blue-300">22.86</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50 bg-cyan-500/3">
+                        <td class="py-2 font-medium text-cyan-300">铜靶</td>
+                        <td class="py-2 text-cyan-400">增速最快·背部供电</td>
+                        <td class="py-2 text-right mono">—</td>
+                        <td class="py-2 text-right mono">1.40</td>
+                        <td class="py-2 text-right mono">3.08</td>
+                        <td class="py-2 text-right mono font-bold text-cyan-300">5.54</td>
+                        <td class="py-2 text-right mono font-bold text-cyan-300">8.32</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50 bg-green-500/3">
+                        <td class="py-2 font-medium text-green-300">钨靶</td>
+                        <td class="py-2 text-green-400">存储用·增速极高</td>
+                        <td class="py-2 text-right mono">—</td>
+                        <td class="py-2 text-right mono">0.50</td>
+                        <td class="py-2 text-right mono">1.00</td>
+                        <td class="py-2 text-right mono font-bold text-green-300">1.70</td>
+                        <td class="py-2 text-right mono font-bold text-green-300">2.55</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium">其他</td>
+                        <td class="py-2 text-gray-500">钴、小金属、合金等</td>
+                        <td class="py-2 text-right mono">—</td>
+                        <td class="py-2 text-right mono">1.50</td>
+                        <td class="py-2 text-right mono">1.80</td>
+                        <td class="py-2 text-right mono">2.16</td>
+                        <td class="py-2 text-right mono">2.27</td>
+                    </tr>
+                    <tr class="font-bold border-t-2 border-blue-500/30">
+                        <td class="py-2.5 text-white" colspan="2">靶材合计</td>
+                        <td class="py-2.5 text-right mono text-white">16.73</td>
+                        <td class="py-2.5 text-right mono text-white">23.33</td>
+                        <td class="py-2.5 text-right mono text-blue-300">30.36</td>
+                        <td class="py-2.5 text-right mono text-blue-300">41.54</td>
+                        <td class="py-2.5 text-right mono text-blue-300">50.88</td>
+                    </tr>
+                    <tr class="text-gray-500">
+                        <td class="py-1" colspan="2">靶材毛利率</td>
+                        <td class="py-1 text-right mono">28.45%</td>
+                        <td class="py-1 text-right mono">31.35%</td>
+                        <td class="py-1 text-right mono">32.30%</td>
+                        <td class="py-1 text-right mono">32.80%</td>
+                        <td class="py-1 text-right mono">33.40%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">叠加公司下半年涨价落地，全年平滑测算额外 <strong class="text-white">10%</strong> 增长。铜靶受益于背部供电工艺，增速最快（2025E +120%，2026E +80%）。</div>
+    </div>
+
+    <!-- 零部件分项 -->
+    <div class="glass-card rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-cyan-400 text-lg">precision_manufacturing</span>
+            零部件业务 — 分项收入预测（亿元）
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="text-gray-500 border-b border-gray-800">
+                        <th class="text-left py-2.5 font-medium">产品线</th>
+                        <th class="text-left py-2.5 font-medium">基地/说明</th>
+                        <th class="text-right py-2.5 font-medium text-blue-400">2025E</th>
+                        <th class="text-right py-2.5 font-medium text-blue-400">2026E</th>
+                        <th class="text-right py-2.5 font-medium text-blue-400">2027E</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-300">
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium text-white">SHD（气体分布头）</td>
+                        <td class="py-2 text-gray-500">宁波鑫创300人 · 内生业务</td>
+                        <td class="py-2 text-right mono">3.99</td>
+                        <td class="py-2 text-right mono">5.59</td>
+                        <td class="py-2 text-right mono">7.26</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium text-white">硅电极</td>
+                        <td class="py-2 text-gray-500">杭州睿昇（原大和热磁）</td>
+                        <td class="py-2 text-right mono">1.20</td>
+                        <td class="py-2 text-right mono">1.92</td>
+                        <td class="py-2 text-right mono">2.88</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50 bg-amber-500/3">
+                        <td class="py-2 font-medium text-amber-300">Heater（加热器）</td>
+                        <td class="py-2 text-amber-400/70">总部研发+景德镇烧陶瓷 · 高毛利</td>
+                        <td class="py-2 text-right mono">0.30</td>
+                        <td class="py-2 text-right mono">0.60</td>
+                        <td class="py-2 text-right mono text-amber-300">1.08</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50 bg-amber-500/3">
+                        <td class="py-2 font-medium text-amber-300">ESC（静电卡盘）</td>
+                        <td class="py-2 text-amber-400/70">上海临港 · 买断K公司 · 毛利65%+</td>
+                        <td class="py-2 text-right mono">0.50</td>
+                        <td class="py-2 text-right mono">0.75</td>
+                        <td class="py-2 text-right mono text-amber-300">1.13</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium text-white">Gas Box/Line</td>
+                        <td class="py-2 text-gray-500">上海睿昇（奉贤）</td>
+                        <td class="py-2 text-right mono">1.00</td>
+                        <td class="py-2 text-right mono">1.30</td>
+                        <td class="py-2 text-right mono">1.69</td>
+                    </tr>
+                    <tr class="table-row border-b border-gray-800/50">
+                        <td class="py-2 font-medium text-white">其他（腔体等）</td>
+                        <td class="py-2 text-gray-500">沈阳&天津睿璟 · 3w种零部件</td>
+                        <td class="py-2 text-right mono">4.00</td>
+                        <td class="py-2 text-right mono">4.60</td>
+                        <td class="py-2 text-right mono">5.98</td>
+                    </tr>
+                    <tr class="font-bold border-t-2 border-cyan-500/30">
+                        <td class="py-2.5 text-white" colspan="2">零部件合计</td>
+                        <td class="py-2.5 text-right mono text-cyan-300">10.99</td>
+                        <td class="py-2.5 text-right mono text-cyan-300">14.76</td>
+                        <td class="py-2.5 text-right mono text-cyan-300">20.02</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">核心驱动因素：去日化主线 + 公司产能爬坡，高增长确定性强。ESC和Heater是高毛利增量。</div>
+    </div>
+
+    <!-- 估值 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="rounded-2xl p-6 glow-blue" style="background:linear-gradient(135deg,#0c1929,#111827);border:1px solid rgba(59,130,246,0.25);">
+            <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+                <span class="material-icons-round text-blue-400 text-lg">diamond</span>
+                靶材估值 — 赛道空间法
+            </h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between p-3 rounded-lg bg-blue-500/5">
+                    <span class="text-gray-400">可触及市场（全球）</span>
+                    <span class="text-white font-bold mono">~30亿美元</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-blue-500/5">
+                    <span class="text-gray-400">市占率目标</span>
+                    <span class="text-blue-300 font-bold mono">&gt;45%</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-blue-500/5">
+                    <span class="text-gray-400">远期净利润率（参考JX）</span>
+                    <span class="text-blue-300 font-bold mono">25%</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-blue-500/5">
+                    <span class="text-gray-400">PE倍数（参考JX&霍尼韦尔）</span>
+                    <span class="text-blue-300 font-bold mono">30x</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-blue-500/5">
+                    <span class="text-gray-400">2030E 产能</span>
+                    <span class="text-white font-bold mono">80-90亿</span>
+                </div>
+            </div>
+            <div class="mt-4 p-4 rounded-xl bg-blue-600/15 border border-blue-500/30 text-center">
+                <div class="text-xs text-blue-300 mb-1">靶材目标市值</div>
+                <div class="text-3xl font-extrabold text-white mono">600<span class="text-lg text-gray-400 ml-1">亿元</span></div>
+            </div>
+        </div>
+        <div class="rounded-2xl p-6" style="background:linear-gradient(135deg,#0c1920,#111827);border:1px solid rgba(34,211,238,0.25);">
+            <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+                <span class="material-icons-round text-cyan-400 text-lg">rocket_launch</span>
+                零部件估值 — 赛道空间法
+            </h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between p-3 rounded-lg bg-cyan-500/5">
+                    <span class="text-gray-400">2030年可触及市场（中国大陆）</span>
+                    <span class="text-white font-bold mono">400亿美元*20%</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-cyan-500/5">
+                    <span class="text-gray-400">份额目标</span>
+                    <span class="text-cyan-300 font-bold mono">10%</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-cyan-500/5">
+                    <span class="text-gray-400">远期净利润率（参考MKS/珂玛）</span>
+                    <span class="text-cyan-300 font-bold mono">15%</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-cyan-500/5">
+                    <span class="text-gray-400">PE倍数（参考MKS/Ferrotec）</span>
+                    <span class="text-cyan-300 font-bold mono">30x</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-lg bg-cyan-500/5">
+                    <span class="text-gray-400">远期净利润 → 60亿 * 15%</span>
+                    <span class="text-white font-bold mono">9亿元</span>
+                </div>
+            </div>
+            <div class="mt-4 p-4 rounded-xl bg-cyan-600/15 border border-cyan-500/30 text-center">
+                <div class="text-xs text-cyan-300 mb-1">零部件目标市值</div>
+                <div class="text-3xl font-extrabold text-white mono">270<span class="text-lg text-gray-400 ml-1">亿元</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 总估值 -->
+    <div class="rounded-2xl p-8 text-center mb-6" style="background:linear-gradient(135deg,#1e3a5f,#0f172a);border:2px solid rgba(59,130,246,0.3);">
+        <div class="text-sm text-gray-400 mb-2">靶材 600亿 + 零部件 270亿 ≈ 870亿 → 取整</div>
+        <div class="text-5xl font-extrabold text-white mono mb-2">900<span class="text-2xl text-gray-400 ml-2">亿元</span></div>
+        <div class="text-lg font-bold text-green-400 mono">对应当前市值 150% 上行空间</div>
+        <p class="text-xs text-gray-500 mt-3 max-w-xl mx-auto">测算偏保守，公司后续不排除有新的扩产计划，实际市值空间可能更大。当前估值还没有充分反映靶材 + 零部件双增长曲线的叠加效应。</p>
+    </div>
+
+    <!-- 风险提示 -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-bold text-white mb-4 flex items-center gap-2">
+            <span class="material-icons-round text-amber-400 text-lg">warning</span>
+            风险提示
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-400 leading-relaxed">
+            <div class="p-3 rounded-xl bg-gray-800/50">
+                <strong class="text-amber-300">1）国际贸易环境变化风险：</strong>公司外销收入占比较高，汇率波动（美元/日元结算）以及出口地区（中国台湾、日本、韩国、新加坡等）进出口政策变化可能对国际竞争力及销售规模产生不利影响。
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50">
+                <strong class="text-amber-300">2）行业波动风险：</strong>以"以销定产"为核心策略，若对下游扩产节奏判断偏差，可能在需求放缓时面临产能利用率下降、折旧压力上升；需求超预期则可能供给不足，影响交付能力。
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50">
+                <strong class="text-amber-300">3）原材料供应与价格波动风险：</strong>高纯铝/钽/钛/铜等原材料技术门槛高、产业集中度高、价格较高，受地缘政治和资源开采影响。若成本难以向下传导，将导致毛利率不利波动。
+            </div>
+            <div class="p-3 rounded-xl bg-gray-800/50">
+                <strong class="text-amber-300">4）市场竞争风险：</strong>靶材领域全球寡头格局，龙头日矿占一半以上市场，国内靶材企业也快速增长；零部件领域竞争格局分散，公司作为唯一平台化企业，可能面临市场份额不及预期风险。
+            </div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-gray-800/50 mt-8 py-6 text-center">
+    <div class="text-xs text-gray-600">江丰电子（300666.SZ）深度研究报告 · 华创证券研究所 · 电子组 · 2026年3月</div>
+    <div class="text-[10px] text-gray-700 mt-1">本材料仅供参考，不构成投资建议 · 市场有风险，投资需谨慎</div>
+</footer>
+
+<script>
+function showSection(id) {
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(s => {
+        s.classList.remove('active');
+    });
+    // Deactivate all nav items
+    document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.remove('active');
+        n.classList.add('text-gray-500');
+    });
+    // Show target section
+    const target = document.getElementById(id);
+    if (target) {
+        target.classList.add('active');
+    }
+    // Activate nav item
+    const btn = document.querySelector(`[data-page="${id}"]`);
+    if (btn) {
+        btn.classList.add('active');
+        btn.classList.remove('text-gray-500');
+    }
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    const pages = ['p1','p2','p3','p4','p5','p6','p7'];
+    const current = pages.findIndex(p => document.getElementById(p).classList.contains('active'));
+    if (e.key === 'ArrowRight' && current < pages.length - 1) {
+        showSection(pages[current + 1]);
+    } else if (e.key === 'ArrowLeft' && current > 0) {
+        showSection(pages[current - 1]);
+    }
+});
+</script>
+
+</body>
+</html>

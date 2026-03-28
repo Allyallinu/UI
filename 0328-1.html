@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI 降本增效逻辑拆解 - 全集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    /* 入场动画 */
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-200 font-sans">
+
+  <section id="page-1" class="page-section active fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效逻辑拆解</h1>
+      <span class="text-sm text-gray-400">Page 1 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-4xl mx-auto">
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg">
+        <h2 class="text-lg font-semibold mb-6 text-gray-100">开头</h2>
+        <p class="mb-4 leading-relaxed text-gray-300">
+          首先做一个前情提要：你现在看到的这个展示界面，本身就是我通过 OpenClaw 生成的。
+        </p>
+        <p class="leading-relaxed text-gray-300">
+          它的核心并不在“好不好看”，而在于一个更关键的问题：
+        </p>
+      </div>
+      <div class="mt-8 bg-blue-900/20 border border-blue-500/40 rounded-2xl p-8 shadow-lg">
+        <h3 class="text-blue-400 text-sm tracking-widest uppercase mb-3">核心问题</h3>
+        <p class="text-xl font-semibold text-blue-300 leading-relaxed">
+          我们到底应该怎么用 AI，才能真正做到降本增效，而不是被成本反噬？
+        </p>
+      </div>
+      <div class="mt-12 flex justify-end">
+        <button onclick="showPage(2)" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">
+          下一页 →
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <section id="page-2" class="page-section fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效逻辑拆解</h1>
+      <span class="text-sm text-gray-400">Page 2 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-5xl mx-auto">
+       <h2 class="text-lg font-semibold text-gray-100 mb-6">
+      背景介绍：AI Agent 的阶段性现实
+    </h2>
+
+    <!-- 时间/阶段卡片 -->
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+
+      <!-- 阶段1 -->
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+        <div class="text-xs text-gray-500 mb-2">过去一年</div>
+        <h3 class="text-md font-semibold text-gray-100 mb-3">演进方向</h3>
+        <p class="text-gray-300 leading-relaxed">
+          过去一年，AI 的一个重要演进方向是从“对话模型”走向“Agent 化”。
+        </p>
+      </div>
+
+      <!-- 阶段2 -->
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+        <div class="text-xs text-gray-500 mb-2">2025年初</div>
+        <h3 class="text-md font-semibold text-gray-100 mb-3">能力拐点</h3>
+        <p class="text-gray-300 leading-relaxed">
+          自从 DeepSeek 在 2025 年初带来“长思维链（Chain-of-Thought）能力跃迁”之后
+          AI 的“智力水平”并没有发生本质性跨越
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 现实提示 -->
+    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-10">
+      <p class="text-gray-300 leading-relaxed mb-4">
+        但这里有一个必须直面的现实：
+      </p>
+
+      <p class="text-gray-300 leading-relaxed">
+        换句话说：
+      </p>
+
+      <p class="mt-4 text-gray-200 font-medium">
+        Agent 的问题从来不是“不会做”，而是“做复杂任务不稳定 + 成本极高”
+      </p>
+    </div>
+
+    <!-- 核心矛盾 可视化 -->
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+
+      <!-- 简单任务 -->
+      <div class="bg-blue-900/20 border border-blue-500/40 rounded-2xl p-6 shadow-lg">
+        <h3 class="text-blue-400 text-sm uppercase tracking-wider mb-3">
+          简单任务
+        </h3>
+        <p class="text-blue-300 text-lg font-semibold leading-relaxed">
+          AI可以做，但token成本不划算
+        </p>
+      </div>
+
+      <!-- 复杂任务 -->
+      <div class="bg-red-900/20 border border-red-500/40 rounded-2xl p-6 shadow-lg">
+        <h3 class="text-red-400 text-sm uppercase tracking-wider mb-3">
+          复杂任务
+        </h3>
+        <p class="text-red-300 text-lg font-semibold leading-relaxed">
+          AI做不了，需要人工兜底
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 对比总结 -->
+    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-12">
+      <div class="grid md:grid-cols-2 gap-6 text-sm">
+
+        <div>
+          <div class="text-green-400 mb-2">→ 有进展（Agent化）</div>
+          <p class="text-gray-300 leading-relaxed">
+            从“对话模型”走向“Agent 化”
+          </p>
+        </div>
+
+        <div>
+          <div class="text-yellow-400 mb-2">→ 无突破（智能未跃迁）</div>
+          <p class="text-gray-300 leading-relaxed">
+            AI 的“智力水平”并没有发生本质性跨越-openclaw复杂度极高，反而会引起能力退化
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+      <div class="flex justify-between">
+        <button onclick="showPage(1)" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 transition rounded-xl text-gray-300 font-medium shadow-md">← 上一页</button>
+        <button onclick="showPage(3)" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">下一页 →</button>
+      </div>
+    </main>
+  </section>
+
+  <section id="page-3" class="page-section fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效逻辑拆解</h1>
+      <span class="text-sm text-gray-400">Page 3 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-5xl mx-auto">
+      <h2 class="text-lg font-semibold text-gray-100 mb-6">我们的目的：用 OpenClaw 实现“可控的降本增效”</h2>
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg mb-10">
+        <p class="text-gray-300 leading-relaxed mb-6">因此，我们使用 OpenClaw 的目标非常明确：</p>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-red-900/20 border border-red-500/40 rounded-xl p-5">
+            <div class="text-red-400 text-sm mb-2">❌ 目标误区</div>
+            <p class="text-red-300 text-lg font-semibold">更智能</p>
+          </div>
+          <div class="bg-green-900/20 border border-green-500/40 rounded-xl p-5">
+            <div class="text-green-400 text-sm mb-2">✅ 正确目标</div>
+            <p class="text-green-300 text-lg font-semibold leading-relaxed">更便宜、更可控</p>
+          </div>
+        </div>
+        <p class="text-gray-300 leading-relaxed">不是让 AI 更智能，而是让 AI 在“现有智力水平下”更便宜、更可控地干活</p>
+      </div>
+      <div class="bg-blue-900/20 border border-blue-500/40 rounded-2xl p-10 shadow-lg mb-12 text-center">
+        <div class="text-blue-400 text-sm uppercase tracking-widest mb-4">核心落点</div>
+        <p class="text-2xl md:text-3xl font-bold text-blue-300 leading-relaxed">👉 用更少的 token，完成更多的工作</p>
+      </div>
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-12">
+        <p class="text-gray-300 leading-relaxed">这本质上是一个工程问题，而不是模型问题。</p>
+      </div>
+      <div class="flex justify-between">
+        <button onclick="showPage(2)" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 transition rounded-xl text-gray-300 font-medium shadow-md">← 上一页</button>
+        <button onclick="showPage(4)" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">下一页 →</button>
+      </div>
+    </main>
+  </section>
+
+  <section id="page-4" class="page-section fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效逻辑拆解</h1>
+      <span class="text-sm text-gray-400">Page 4 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-6xl mx-auto">
+      <h2 class="text-lg font-semibold text-gray-100 mb-6">现状问题：智能不足 → 性价比失衡</h2>
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-10">
+        <p class="text-gray-300 leading-relaxed">当前 Agent 的主要问题可以归纳为：</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+          <div class="text-red-400 text-sm mb-2">问题 1</div>
+          <h3 class="text-lg font-semibold mb-4">智能不足</h3>
+          <p class="text-gray-300 text-sm mb-4">无法稳定处理复杂流程</p>
+          <div class="space-y-2 text-gray-300 text-sm"><p>多步骤任务容易崩溃或偏航</p></div>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+          <div class="text-red-400 text-sm mb-2">问题 2</div>
+          <h3 class="text-lg font-semibold mb-4">成本过高</h3>
+          <p class="text-gray-300 text-sm mb-4">多模态调用（图像/PPT/UI生成）极其耗 token</p>
+          <div class="space-y-2 text-gray-300 text-sm"><p>重复推理带来指数级成本放大</p></div>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+          <div class="text-red-400 text-sm mb-2">问题 3</div>
+          <h3 class="text-lg font-semibold mb-4">性价比失衡</h3>
+          <p class="text-gray-300 text-sm mb-4">很多任务人做更快、更便宜</p>
+          <div class="space-y-2 text-gray-300 text-sm"><p>AI反而成为“昂贵的自动化工具”</p></div>
+        </div>
+      </div>
+      <div class="flex justify-between">
+        <button onclick="showPage(3)" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 transition rounded-xl text-gray-300 font-medium shadow-md">← 上一页</button>
+        <button onclick="showPage(5)" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">下一页 →</button>
+      </div>
+    </main>
+  </section>
+
+  <section id="page-5" class="page-section fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效逻辑拆解</h1>
+      <span class="text-sm text-gray-400">Page 5 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-6xl mx-auto">
+      <h2 class="text-lg font-semibold text-gray-100 mb-8">OpenClaw 的本质能力拆解</h2>
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-10">
+        <p class="text-gray-300 leading-relaxed">OpenClaw 和普通 AI（网页端/对话模型）的区别，并不在“更聪明”，而在三个工程能力：</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+          <div class="text-blue-400 text-sm mb-2">能力 1</div>
+        <h3 class="text-lg font-semibold mb-4">本地化（Local Execution）</h3>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          可以直接操作本地文件、数据
+        </p>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          适合处理高重复、结构化任务
+        </p>
+
+        <!-- 对比块 -->
+        <div class="mt-4 bg-blue-900/20 border border-blue-500/30 rounded-lg p-3 text-sm text-blue-300">
+          本质上类似你用 Excel 宏，但更通用
+        </div>
+      </div>
+
+      <!-- 跨软件 -->
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+        <div class="text-blue-400 text-sm mb-2">能力 2</div>
+        <h3 class="text-lg font-semibold mb-4">跨软件能力（Cross-Application）</h3>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          Excel → 文档 → 浏览器 → 前端页面
+        </p>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          可以打通“人类最耗时间的低价值流程”
+        </p>
+
+        <!-- 对比块 -->
+        <div class="mt-4 bg-blue-900/20 border border-blue-500/30 rounded-lg p-3 text-sm text-blue-300">
+          串联多个工具，实现流程自动化执行
+        </div>
+      </div>
+
+      <!-- 检索能力 -->
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+        <div class="text-red-400 text-sm mb-2">能力 3</div>
+        <h3 class="text-lg font-semibold mb-4">信息检索能力（无显著优势）</h3>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          OpenClaw 在信息检索上 ≈ 普通 AI（甚至更贵）
+        </p>
+        <p class="text-gray-300 text-sm leading-relaxed">
+          依然消耗大量 token<br/>
+          没有本质信息优势
+        </p>
+
+        <!-- 对比块 -->
+        <div class="mt-4 bg-red-900/20 border border-red-500/30 rounded-lg p-3 text-sm text-red-300">
+          不适合做搜索型任务
+        </div>
+      </div>
+
+    </div>
+      <div class="bg-blue-900/20 border border-blue-500/40 rounded-2xl p-10 text-center mb-12 shadow-lg">
+        <p class="text-2xl md:text-3xl font-bold text-blue-300 leading-relaxed">👉 不要用它做“搜索”，要用它做“执行”</p>
+      </div>
+      <div class="flex justify-between">
+        <button onclick="showPage(4)" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 transition rounded-xl text-gray-300 font-medium shadow-md">← 上一页</button>
+        <button onclick="showPage(6)" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">下一页 →</button>
+      </div>
+    </main>
+  </section>
+
+  <section id="page-6" class="page-section fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效逻辑拆解</h1>
+      <span class="text-sm text-gray-400">Page 6 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-6xl mx-auto">
+       <h2 class="text-2xl font-bold text-blue-400 mb-3">
+    我们的方法论：如何真正用好 OpenClaw
+  </h2>
+  <p class="text-gray-400">
+    围绕“降本增效”，我们总结了三条核心策略
+  </p>
+</div>
+
+
+<!-- Section 2 三大策略 -->
+<section class="space-y-12">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+          <h3 class="text-xl font-semibold text-blue-300 mb-6">🔵 策略1：代码替代多模态</h3>
+
+    <!-- 核心思想 -->
+    <div class="bg-blue-900/20 border border-blue-500/40 rounded-xl p-4 mb-6 text-center">
+      代码 = 最压缩的信息表达形式
+    </div>
+
+    <!-- 对比 -->
+    <div class="grid md:grid-cols-3 gap-4 items-center text-center mb-6">
+      <div class="bg-gray-800 p-4 rounded-lg">PPT<br/>图片<br/>UI设计描述</div>
+      <div class="text-blue-400 text-xl">→ 更省 token →</div>
+      <div class="bg-blue-900/20 p-4 rounded-lg">HTML / JS / 数据结构</div>
+    </div>
+
+    <!-- 流程 -->
+    <div class="bg-gray-800 rounded-lg p-4 mb-6 text-center">
+      用 AI 直接生成前端代码 → 本地渲染 UI
+    </div>
+
+    <!-- 优势 -->
+    <ul class="space-y-2 text-sm">
+      <li>渲染由电脑完成（0 token）</li>
+      <li>结构清晰、可复用</li>
+      <li>成本远低于生成 PPT / 图片</li>
+    </ul>
+  </div>
+
+  <!-- 策略2 -->
+  <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
+    <h3 class="text-xl font-semibold text-purple-300 mb-6">🟣 策略2：OPC 模式</h3>
+
+    <!-- 定义 -->
+    <div class="bg-purple-900/20 border border-purple-500/40 rounded-xl p-4 mb-6">
+      OPC（Orchestrated Process Chain）本质是：把复杂任务拆成多个“低智力可完成”的简单任务
+    </div>
+
+    <!-- Agent规则 -->
+    <div class="bg-gray-800 rounded-lg p-4 mb-6">
+      <ul class="space-y-1 text-sm">
+        <li>只做一件事</li>
+        <li>有明确输入/输出边界</li>
+        <li>有触发条件</li>
+      </ul>
+    </div>
+
+    <!-- 流程 -->
+    <div class="flex flex-wrap items-center gap-3 text-center mb-6">
+      <div class="bg-gray-800 p-3 rounded">Agent A：读取 Excel</div>
+      <div>→</div>
+      <div class="bg-gray-800 p-3 rounded">Agent B：清洗数据</div>
+      <div>→</div>
+      <div class="bg-gray-800 p-3 rounded">Agent C：生成结构化表</div>
+      <div>→</div>
+      <div class="bg-gray-800 p-3 rounded">Agent D：生成展示代码</div>
+    </div>
+
+    <!-- 闭环 -->
+    <div class="bg-blue-900/20 border border-blue-500/40 p-4 rounded-xl mb-6 text-center">
+      👉 形成一个“闭环流水线”
+    </div>
+
+    <!-- 关键点 -->
+    <div class="bg-gray-800 p-4 rounded-lg text-sm">
+      <p>不依赖单个 Agent 的智能</p>
+      <p>用流程稳定性替代模型能力</p>
+    </div>
+  </div>
+
+  <!-- 策略3 -->
+  <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
+    <h3 class="text-xl font-semibold text-green-300 mb-6">🟢 策略3：跨软件自动化</h3>
+
+    <ul class="space-y-3 text-sm mb-6">
+      <li>阅读参考文件 → 自动整理成带超链接的底稿</li>
+      <li>多个财务表 → 自动拆分成适合画图的数据结构</li>
+      <li>本地文件批处理（几万行数据）</li>
+    </ul>
+
+    <div class="bg-green-900/20 border border-green-500/40 p-4 rounded-xl">
+      寻找“人类觉得烦，但规则清晰”的任务
+    </div>
+  </div>
+
+</section>
+
+<!-- Section 3 Demo -->
+<section class="bg-gray-900 border border-gray-800 rounded-2xl p-8 space-y-8">
+
+  <h3 class="text-xl font-semibold text-blue-300">
+    Demo：交互式 HTML 生成器（属于策略1）
+  </h3>
+
+  <div class="bg-gray-800 p-4 rounded-lg">
+    用代码生成可交互前端界面
+  </div>
+
+  <!-- 流程 -->
+  <div class="grid md:grid-cols-3 gap-6 text-center">
+
+    <div class="bg-gray-800 p-6 rounded-xl">
+      <div class="text-gray-400 text-sm mb-2">输入</div>
+      <p>文本 / 表格数据</p>
+    </div>
+
+    <div class="bg-blue-900/20 p-6 rounded-xl">
+      <div class="text-blue-400 text-sm mb-2">处理</div>
+      <p>排版<br/>信息分层<br/>可视化结构</p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl">
+      <div class="text-gray-400 text-sm mb-2">输出</div>
+      <p>结构清晰的 HTML Dashboard</p>
+    </div>
+
+  </div>
+
+  <!-- 优势 -->
+  <div class="grid md:grid-cols-3 gap-4 text-sm text-center">
+    <div class="text-green-400">渲染由本地浏览器完成（几乎0成本）</div>
+    <div class="text-green-400">不需要反复调用模型调整UI</div>
+    <div class="text-green-400">token消耗远低于PPT生成</div>
+  </div>
+
+  <!-- 核心抽象 -->
+  <div class="bg-blue-900/20 border border-blue-500/40 p-6 rounded-xl text-center text-xl font-semibold text-blue-300">
+    👉 把“展示”任务转化为“文段重构+代码生成”任务
+  </div>
+  <div class="flex justify-between">
+        <button onclick="showPage(5)" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 transition rounded-xl text-gray-300 font-medium shadow-md">← 上一页</button>
+        <button onclick="showPage(7)" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">下一页 →</button>
+      </div>
+    </main>
+    </main>
+  </section>
+
+  <section id="page-7" class="page-section fade-in">
+    <header class="w-full border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-wide">AI 降本增效 logic 拆解</h1>
+      <span class="text-sm text-gray-400">Page 7 / 7</span>
+    </header>
+    <main class="px-6 py-10 max-w-5xl mx-auto">
+      <h2 class="text-lg font-semibold text-gray-100 mb-8">安全性与工程约束（必须强调）</h2>
+       <!-- 引导说明 -->
+    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-8">
+      <p class="text-gray-300 leading-relaxed">
+        OpenClaw 的能力，本质上带来一个新的问题：
+      </p>
+    </div>
+
+      <div class="bg-red-900/20 border border-red-500/40 rounded-2xl p-8 mb-10 shadow-lg">
+        <div class="text-red-400 text-sm mb-3">⚠️ 关键风险</div>
+        <p class="text-red-300 text-xl font-semibold mb-6">权限与隔离</p>
+        <div class="space-y-3 text-gray-300">
+        <p>必须考虑：</p>
+        <ul class="list-disc list-inside space-y-1 text-gray-300">
+          <li>输入输出边界控制</li>
+          <li>文件访问与写入权限</li>
+          <li>系统配置更改权限</li>
+          <li>读取个人秘钥信息权限</li>
+        </ul>
+      </div>
+      <div class="mt-6 bg-red-950/40 border border-red-500/30 rounded-lg p-4 text-red-300">
+        openclaw具有潜在风险，我们需要主动设置边界条件-让工具更趁手
+      </div>
+    </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-10">
+      <p class="text-gray-300 leading-relaxed">
+        最后的判断：大厂 OpenClaw 产品的本质
+      </p>
+    </div>
+
+    <!-- 结论卡片 -->
+    <div class="bg-blue-900/20 border border-blue-500/40 rounded-2xl p-8 mb-10 shadow-lg">
+
+      <p class="text-blue-300 text-xl font-semibold mb-6">
+        Marketing 行为-抢占市场 &gt; 技术成熟度
+      </p>
+
+      <div class="text-gray-300 space-y-4">
+        <p>目前市面上大量 OpenClaw / Agent 产品，本质上是：</p>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-4">
+          <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+            <div class="text-red-400 mb-2">原因 1</div>
+            <p>智能不足（无法支撑复杂任务）</p>
+          </div>
+
+          <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+            <div class="text-red-400 mb-2">原因 2</div>
+            <p>任务成本过高（token消耗不可控）</p>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-2">
+          <p>所以你会看到：</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>功能看起来很强</li>
+            <li>实际应用成本很高</li>
+            <li>ROI 很难成立</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+      <div class="flex justify-between">
+        <button onclick="showPage(6)" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 transition rounded-xl text-gray-300 font-medium shadow-md">← 上一页</button>
+        <button onclick="alert('演示结束')" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-xl text-white font-medium shadow-md">That's all</button>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    function showPage(pageNum) {
+      // 隐藏所有页面
+      document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+      // 显示指定页面
+      const target = document.getElementById('page-' + pageNum);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo(0, 0); // 切换时回到顶部
+      }
+    }
+  </script>
+</body>
+</html>
